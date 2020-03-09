@@ -18,7 +18,7 @@ image_0 = Imgrb::Image.new(width, height, [0, 255])
 #used for the animation.
 rng = Random.new(0) #Seeded for reproducibility
 frames = 24*8 #Number of frames of animation
-points_per_frame = 200 #Number of points to generate per frame
+points_per_frame = 600 #Number of points to generate per frame
 
 #Vertices of the triangle
 p0 = [width/2, 0]
