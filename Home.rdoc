@@ -1,6 +1,6 @@
-# Examples:
+=Examples:
 
-## Generating animated Sierpinski triangle
+==Generating animated Sierpinski triangle
 [[images/animated_sierpinski.png]]
 
 
