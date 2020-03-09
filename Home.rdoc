@@ -1,6 +1,7 @@
 =Examples:
 
 ==Alpha overlaying two images
+
 [[images/nasa_earth_small.png]][[images/nasa_mars_small.png]]
 
 Image credit: NASA
