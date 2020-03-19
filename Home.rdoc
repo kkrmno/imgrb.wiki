@@ -97,3 +97,146 @@ image_0.add_text("Comment", "This is an animated png illustrating an iterated ap
 
 image_0.save("animated_sierpinski.png")
 ```
+
+
+
+
+==Generating animated Langton's ant
+
+
+
+
+```ruby
+require "imgrb"
+
+width = 400
+height = 400
+
+rng = Random.new(3) #Seeded for reproducible colors
+frames = 24*20 #Number of frames of animation
+steps_per_frame = 13000 #Number of points to generate per frame
+
+rule = "LRL" #Rule for the ant to follow
+
+#Choose random color for each part of the rule
+colors = []
+rule.size.times do
+  r = rng.rand(255)
+  g = rng.rand(255)
+  b = rng.rand(255)
+  a = 255
+
+  colors << [r,g,b,a]
+end
+
+#Starting position and direction for the ant
+start_x = width/2
+start_y = height/2
+start_dir = :left
+
+
+##############################
+# Methods to control the ant #
+##############################
+def turn(dir, current_dir)
+  if dir == "L"
+    case current_dir
+    when :up
+      return :left
+    when :right
+      return :up
+    when :down
+      return :right
+    when :left
+      return :down
+    else
+      raise ArgumentError, "invalid direction: #{current_dir}"
+    end
+  elsif dir == "R"
+    case current_dir
+    when :up
+      return :right
+    when :right
+      return :down
+    when :down
+      return :left
+    when :left
+      return :up
+    else
+      raise ArgumentError, "invalid direction: #{current_dir}"
+    end
+  else
+    raise ArgumentError, "invalid rule: #{dir}"
+  end
+end
+
+def move(current_x, current_y, dir)
+  case dir
+  when :up
+    return [current_x, current_y - 1]
+  when :down
+    return [current_x, current_y + 1]
+  when :left
+    return [current_x - 1, current_y]
+  when :right
+    return [current_x + 1, current_y]
+  else
+    raise ArgumentError, "invalid direction #{dir}"
+  end
+end
+
+############################
+# Animate the ant
+
+#Color image of size 400x400 filled with black is the initial frame
+image_0 = Imgrb::Image.new(width, height, [0, 0, 0, 255])
+
+#Rule image is used to keep track of state
+rule_image = Imgrb::Image.new(width, height, 0)
+
+x = start_x
+y = start_y
+dir = start_dir
+frames.times do
+
+  #Slightly darken everything by overlaying black frame with low alpha
+  image_i = Imgrb::Image.new(width, height, [0, 0, 0, 10])
+
+  steps_per_frame.times do
+
+    rule_nr = rule_image.get_pixel(x, y)
+    rule_image.set_pixel(x, y, (rule_nr + 1) % rule.length)
+
+    #Color ant's path according to rule
+    col = colors[rule_nr]
+    image_i.set_pixel(x, y, col)
+
+    #Outline ant's path
+    (-1..1).each do
+      |xoff|
+      (-1..1).each do
+        |yoff|
+        next if xoff == 0 && yoff == 0
+        old_alpha = image_i.get_pixel((x+xoff)%width, (y+yoff)%height, 3)
+        image_i.set_pixel((x+xoff)%width, (y+yoff)%height, 3, [100, old_alpha].max)
+      end
+    end
+
+
+    turn_dir = rule[rule_nr]
+    dir = turn(turn_dir, dir)
+    x, y = move(x, y, dir)
+
+    x = x % width
+    y = y % height
+  end
+
+  dispose_op = :none
+  blend_op = :over
+  image_0.push_frame(image_i, 0, 0, 1, 24,
+                    dispose_op, blend_op)
+
+end
+
+
+```
