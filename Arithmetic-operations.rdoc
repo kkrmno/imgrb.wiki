@@ -53,3 +53,25 @@ masked_image.save("circle_masked.png")
 ```
 
 [[images/circle_masked.png]]
+
+==Other operations
+Similarly one may divide, and add pairs of images. It is also possible to raise one to the power of another (pixelwise), using **. One may also add, subtract, multiply, divide, and raise to a power where the second argument is a scalar, e.g.
+```ruby
+img * 2 #Multiplies pixels by 2
+
+#Divides pixels by 2.0.
+img / 2.0
+#This creates a new image with floating point values, these should be dealt with before
+#saving, by for example rounding to the nearest integer values, i.e.:
+(img / 2.0).round
+
+#Adds 10 to pixels
+img + 10
+
+#Subtracts 10
+img - 10
+
+#Takes the square root of all values
+img ** 0.5
+```
+Note that there are no checks to see if pixel values belong to the set of allowed values for any given image format you may want to save to, so take care that the final values of your image belong to the allowed set before saving.
