@@ -218,7 +218,7 @@ frames.times do
         |yoff|
         next if xoff == 0 && yoff == 0
         old_alpha = image_i.get_pixel((x+xoff)%width, (y+yoff)%height, 3)
-        image_i.set_pixel((x+xoff)%width, (y+yoff)%height, 3, [100, old_alpha].max)
+        image_i.set_pixel((x+xoff)%width, (y+yoff)%height, 3, [150, old_alpha].max)
       end
     end
 
@@ -238,5 +238,10 @@ frames.times do
 
 end
 
+
+#Add a comment describing the image.
+image_0.add_text("Comment", "Langton's ant, rule: #{rule}")
+
+image_0.save("animated_langtons_ant.png")
 
 ```
