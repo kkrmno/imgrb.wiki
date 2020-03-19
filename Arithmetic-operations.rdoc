@@ -1,4 +1,20 @@
 ==Difference between two images
-[[nasa_flooding_before.png]]
-[[nasa_flooding_after.png]]
-Image credit: NASA
+[[images/nasa_flooding_before.png]]
+[[images/nasa_flooding_after.png]]
+
+<b> Image credit: NASA </b>
+
+<br>
+
+To find the difference between two images, one may simply subtract one from the other, yielding:
+
+[[images/nasa_flooding_diff.png]]
+
+```ruby
+image_before = Imgrb::Image.new("nasa_flooding_before.png")
+image_after = Imgrb::Image.new("nasa_flooding_after.png")
+
+#Find the absolute (pixelwise) difference between the two images
+image_diff = (image_after - image_before).abs
+image_diff.save("nasa_flooding_diff.png")
+```
