@@ -2,6 +2,7 @@
 * [[Alpha-blending]]
 * [[Animating cascading cards]]
 * [[Animating Sierpinski triangle]]
+* [[Arithmetic operations]]
 
 
 
