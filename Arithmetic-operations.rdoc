@@ -30,7 +30,7 @@ As an example, this can be used to mask out a part of an image:
 ```ruby
 
 #Create a circular mask
-circle_mask = Imgrb::Image.new(image_diff.width, image_diff.height, [0,0,0])
+circle_mask = Imgrb::Image.new(image_after.width, image_after.height, [0,0,0])
 center_x = 200
 center_y = 300
 radius = 100
