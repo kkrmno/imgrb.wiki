@@ -18,3 +18,38 @@ image_after = Imgrb::Image.new("nasa_flooding_after.png")
 image_diff = (image_after - image_before).abs
 image_diff.save("nasa_flooding_diff.png")
 ```
+
+==Product of two images
+Similarly, one may take the product of two images +img0+ and +img1+
+```ruby
+img0 * img1
+```
+
+As an example, this can be used to mask out a part of an image:
+
+```ruby
+
+#Create a circular mask
+circle_mask = Imgrb::Image.new(image_diff.width, image_diff.height, [0,0,0])
+center_x = 200
+center_y = 300
+radius = 100
+circle_mask.width.times do
+  |x|
+  circle_mask.height.times do
+    |y|
+    dx = center_x - x
+    dy = center_y - y
+    dist = Math.sqrt(dx*dx + dy*dy)
+    if dist <= radius
+      circle_mask.set_pixel(x,y,[1,1,1])
+    end
+  end
+end
+
+#Apply the mask, keeping everything inside the circle, setting everything outside it to 0.
+masked_image = image_after * circle_mask
+masked_image.save("circle_masked.png")
+```
+
+[[images/circle_masked.png]]
