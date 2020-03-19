@@ -103,7 +103,7 @@ image_0.save("animated_sierpinski.png")
 
 ==Generating animated Langton's ant
 
-
+[[images/animated_langtons_ant.png]]
 
 
 ```ruby
