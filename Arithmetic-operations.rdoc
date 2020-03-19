@@ -1,1 +1,4 @@
 ==Difference between two images
+[[nasa_flooding_before.png]]
+[[nasa_flooding_after.png]]
+Image credit: NASA
