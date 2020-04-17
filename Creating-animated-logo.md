@@ -4,6 +4,8 @@ This example makes use of different dispose and blend operations to animate a lo
 
 ```ruby
 
+require "imgrb"
+
 #Scaling factor
 scale = 1
 
