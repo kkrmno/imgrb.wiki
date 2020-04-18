@@ -14,12 +14,12 @@ img.all? {|pixel| 0 <= pixel && pixel <= 255}
 ### ```count```
 Assuming an image ```img```
 ```ruby
-#Counts the number of occurrences of ```pxl``` value in the image.
+#Counts the number of occurrences of "pxl" value in the image.
 img.count(pxl)
 ```
 
 ### ```include?```
-If we want to know whether a given color is present in an image we may use
+If we want to know whether a given color/grayscale value is present in an image we may use
 ```ruby
 img.include?(color)
 ```
@@ -47,7 +47,7 @@ img.min
 ```
 
 ### ```tally```
-Count the number of occurrences of each pixel
+Count the number of occurrences of each pixel value
 ```ruby
 #Returns a hash with the keys being the pixel values present in the image, and the values being the number of occurrences
 img.tally
