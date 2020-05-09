@@ -5,6 +5,7 @@
 * [[Arithmetic operations]]
 * [[Creating animated logo]]
 * [[Enumerable]]
+* [[Image Gradient]]
 
 
 
