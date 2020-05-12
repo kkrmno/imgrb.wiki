@@ -14,6 +14,7 @@ It is also possible to scale different amounts horizontally and vertically by gi
 img.resize(0.5, 1.5) #Halves the width of the image and increases the height by 50 percent.
 ```
 
+# Antialiasing
 Note that the resize method (currently) does not perform any antialiasing. This can cause problems when scaling images down. To illustrate this, the following test pattern is used and rescaled:
 
 [[images/test_image.png]]
