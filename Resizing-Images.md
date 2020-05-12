@@ -7,12 +7,21 @@ img_resized = img.resize(0.25)
 img_resized.save("MET_music_lesson_resized.png")
 ```
 
-[[images/MET_music_lesson_cropped.png]][[images/MET_music_lesson_resized.png]]
+[[[images/MET_music_lesson_cropped.png]]](https://www.metmuseum.org/art/collection/search/203386)[[images/MET_music_lesson_resized.png]]
+
+_"The Music Lesson" by Chelsea Porcelain Manufactory from the collection of the Metropolitan Museum of Art is licensed under CC0 1.0._
 
 It is also possible to scale different amounts horizontally and vertically by giving two parameters to `resize`:
 ```ruby
 img.resize(0.5, 1.5) #Halves the width of the image and increases the height by 50 percent.
 ```
+
+## Nearest neighbor
+By default, ```resize``` uses bilinear interpolation. If desired, one may choose nearest neighbor interpolation instead:
+```
+img.resize(scale_x, scale_y, :nearest)
+```
+
 
 # Antialiasing
 Note that the resize method (currently) does not perform any antialiasing. This can cause problems when scaling images down. To illustrate this, the following test pattern is used and rescaled:
@@ -48,7 +57,7 @@ Resizing by calling ```img.resize(0.25)``` yields the following image showing al
 One simple way of dealing with this issue is to blur the image (i.e. lowpass filter) before resizing:
 
 ```ruby
-test_image_blurred = test_image.blur(2).round
+test_image_blurred = test_image.blur(2).round #Gaussian blur with sigma = 2
 test_image_halved_aa = test_image_blurred.resize(0.25)
 test_image_halved_aa.save("test_image_res_aa.png")
 ```
