@@ -8,7 +8,7 @@ The following line draws a red line from (x0, y0) to (x1, y1) of width 1. The co
 img_with_line = img.draw_line(x0, y0, x1, y1, [255, 0, 0], 1)
 ```
 
-Below we show a more involved example where ```draw_line``` is used to create the animation shown below:
+Below we show a more involved example where ```draw_line``` is used to create the following animation:
 
 [[images/anim_orbit.png]]
 
