@@ -1,7 +1,7 @@
 To draw lines or disk shapes on top of an image, use `draw_line` and `draw_disk`.
 
-### Drawing lines
-The method ```draw_line``` takes 5 or 6 arguments specifying the start and end points of the line as well as its color and, optionally, its width.
+### Drawing Lines
+The method ```draw_line``` takes 5 or 6 arguments (the ```width``` argument is optional) specifying the start and end points of the line as well as its color and, optionally, its width.
 
 The following line draws a red line from (x0, y0) to (x1, y1) of width 1. The coordinates as well as the width can be floats. The color argument must have the same number of channels as the image on which the line is being drawn.
 ```ruby
@@ -9,7 +9,10 @@ img_with_line = img.draw_line(x0, y0, x1, y1, [255, 0, 0], 1)
 ```
 
 Below we show a more involved example where ```draw_line``` is used to create the animation shown below:
+
 [[images/anim_orbit.png]]
+
+Although not visible on a white background, the image fades out towards the edges by decreasing alpha after a certain distance from the center of the image. Thus the image can be placed on top of any background without creating a jarring white square around it.
 
 ```ruby
 
@@ -112,4 +115,12 @@ end
 
 anim.add_comment("Line animation")
 anim.save("anim_orbit.png")
+```
+
+
+### Drawing Disks
+The method ```draw_disk``` takes 4 arguments specifying the origin of the disk as well as its radius and color.
+The following line draws a purple disk centered at (x0, y0) of radius 5.5. The coordinates as well as the radius can be floats. The color argument must have the same number of channels as the image on which the disk is being drawn.
+```ruby
+img_with_disk = img.draw_disk(x0, y0, 5.5, [155, 0, 155])
 ```
