@@ -4,6 +4,7 @@
 * [[Animating Sierpinski triangle]]
 * [[Arithmetic operations]]
 * [[Creating animated logo]]
+* [[Drawing]]
 * [[Enumerable]]
 * [[Image Gradient]]
 * [[Resizing Images]]
