@@ -120,7 +120,7 @@ anim.save("anim_orbit.png")
 
 ### Drawing Disks
 The method ```draw_disk``` takes 4 arguments specifying the origin of the disk as well as its radius and color.
-The following line draws a purple disk centered at (x0, y0) of radius 5.5. The coordinates as well as the radius can be floats. The color argument must have the same number of channels as the image on which the disk is being drawn.
+The following line draws a purple disk centered at (x0, y0) with a radius of 5.5. The coordinates as well as the radius can be floats. The color argument must have the same number of channels as the image on which the disk is being drawn.
 ```ruby
 img_with_disk = img.draw_disk(x0, y0, 5.5, [155, 0, 155])
 ```
