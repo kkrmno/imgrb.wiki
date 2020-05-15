@@ -9,7 +9,7 @@ img_with_line = img.draw_line(x0, y0, x1, y1, [255, 0, 0], 1)
 ```
 
 Below we show a more involved example where ```draw_line``` is used to create the animation shown below:
-<a href="https://github.com/kkrmno/imgrb/wiki/Creating-animated-logo"><img src="https://raw.githubusercontent.com/wiki/kkrmno/imgrb/images/anim_orbit.png" alt="line animation" style="background-color:purple;"/></a>
+[[images/anim_orbit.png]]
 
 ```ruby
 
