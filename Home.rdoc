@@ -3,6 +3,7 @@
 * [[Animating cascading cards]]
 * [[Animating Sierpinski triangle]]
 * [[Arithmetic operations]]
+* [[Complex-valued images]]
 * [[Creating animated logo]]
 * [[Drawing]]
 * [[Enumerable]]
