@@ -78,11 +78,9 @@ zoom_factor = 0.5
 
 (num_frames-1).times do |i|
   coeff = i+1
-  complex_img_updated = update_complex(complex_img, center, zoom_factor**coeff,
-                                       width, height)
+  complex_img_updated = update_complex(complex_img, center, zoom_factor**coeff, width, height)
 
-  img_i = iterate_mandelbrot(complex_img_updated, num_iterations+coeff*10,
-                             threshold)
+  img_i = iterate_mandelbrot(complex_img_updated, num_iterations+coeff*10, threshold)
   img_i = (img_i.rescale*255).round
   if i < num_frames - 2
     img.push_frame(img_i, 0, 0, 1, 5)
