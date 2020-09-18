@@ -9,6 +9,7 @@
 * [[Enumerable]]
 * [[Image Gradient]]
 * [[Resizing Images]]
+* [[Wireframe]]
 
 
 
