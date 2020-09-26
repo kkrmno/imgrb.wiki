@@ -9,7 +9,6 @@ Computing the gradient:
 require "imgrb"
 
 file_name = "MET_music_lesson_cropped"
-# file_name = "nasa_earth_small"
 img = Imgrb::Image.new("#{file_name}.png")
 img_gray = img.to_gray.get_channel(0) #Grayscale without alpha channel.
 
