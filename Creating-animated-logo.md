@@ -4,7 +4,7 @@ This example makes use of different dispose and blend operations to animate a lo
 
 ```ruby
 
-require "imgrb"
+require 'imgrb'
 
 #Scaling factor
 scale = 1
@@ -56,7 +56,7 @@ i_size = i_radius*2+1
 
 #The two parts of the i-shape
 small_square = Imgrb::Image.new(i_size, i_size, i_dot_color+[255])
-small_rectangle = Imgrb::Image.new(i_size, 3.333*i_size, i_color+[255])
+small_rectangle = Imgrb::Image.new(i_size, (3.333*i_size).round, i_color+[255])
 
 
 
@@ -99,7 +99,7 @@ y_speed = -width * 0.0175
 gravity = width * 0.00175
 
 bounced = false
-80.times do
+70.times do
   #Use :previous so that the position of the dot can be updated by drawing on
   #top of the logo without the dot.
   logo.push_frame(small_square, i_dot_x.round, i_dot_y.round, 1, 60, :previous, :over)
@@ -112,14 +112,12 @@ bounced = false
     bounced = true
   end
 
-  break if (i_dot_y + i_size) >= height
-
   y_speed += gravity
 end
 
-#An empty blank frame (width and height must be positive, therefore 1x1) used to
-#add a 3s delay at the end of the animation before looping.
-logo.push_frame(Imgrb::Image.new(1,1,[0,0,0,0]), 0,  0, 3, 1, :none, :over)
+
+#Add a 3s delay at the end of the animation before looping.
+logo.set_frame_time(-1, 3, 1)
 
 #Add a comment describing the image.
 logo.add_text("Comment", "Animated logo for Imgrb.")
