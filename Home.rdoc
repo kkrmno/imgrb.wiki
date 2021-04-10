@@ -8,6 +8,7 @@
 * [[Drawing]]
 * [[Enumerable]]
 * [[Image Gradient]]
+* [[Palette]]
 * [[Resizing Images]]
 * [[Wireframe]]
 
